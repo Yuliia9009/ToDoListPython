@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if mode == "create" %}Нова{% else %}Редагування{% endif %} задача</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-accent">
+    {% if mode == "create" %}Додати{% else %}Зберегти{% endif %}
+  </button>
+</form>
+{% endblock %}

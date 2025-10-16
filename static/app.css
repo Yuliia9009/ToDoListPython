@@ -1,0 +1,85 @@
+:root{
+  --bg: #0f1220;
+  --panel: #14182a;
+  --glass: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.12);
+  --muted: #aab0c0;
+  --accent: #6ae3ff;
+  --accent-2: #7bffcb;
+  --danger: #ff7a7a;
+  --ok: #49db94;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:#fff}
+
+/* Background gradient */
+.bg-gradient{
+  position:fixed; inset:0;
+  background:
+    radial-gradient(800px 500px at 10% -10%, rgba(121, 87, 255, .35), transparent 60%),
+    radial-gradient(700px 400px at 90% 10%, rgba(98, 245, 255, .25), transparent 60%),
+    radial-gradient(600px 400px at 50% 110%, rgba(255, 90, 151, .22), transparent 60%);
+  filter:saturate(120%); z-index:-1;
+}
+
+.wrap{max-width:940px;margin:0 auto;padding:24px}
+.site-header .wrap{display:flex; align-items:center; justify-content:space-between}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+.brand .logo{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#001018}
+.nav{display:flex; gap:8px}
+.chip{padding:.46rem .8rem; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--border); color:#fff; text-decoration:none}
+.chip-ghost{background:transparent}
+.chip-accent{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#001018; border:0}
+
+.glass{background:var(--glass); backdrop-filter: blur(16px); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+.title{margin:.25rem 0 1rem 0}
+.header-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px}
+.btn{display:inline-block; padding:.6rem 1rem; border-radius:12px; border:1px solid var(--border); text-decoration:none; color:#fff; background:rgba(255,255,255,.06)}
+.btn-ghost{background:transparent}
+.btn-accent{background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#001018; border:0}
+.muted{color:var(--muted)}
+
+/* Tasks list */
+.tasks{list-style:none; margin:12px 0 0 0; padding:0; display:grid; gap:12px}
+.task{
+  display:grid; grid-template-columns:42px 1fr auto;
+  align-items:center; gap:14px; padding:14px 14px; 
+  border-radius:14px; background:rgba(10,12,24,.65);
+  border:1px solid var(--border);
+}
+.task:is(:hover){transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.task.is-done{opacity:.8}
+
+.toggle{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,.05); text-decoration:none; color:#fff}
+.checkbox{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; border:1px solid var(--border); background:rgba(255,255,255,.04); font-weight:700}
+.task.is-done .checkbox{background:linear-gradient(135deg, var(--ok), var(--accent-2)); color:#001018; border-color:transparent}
+
+.content .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.task-title{font-weight:600}
+.badge{padding:.2rem .55rem; border-radius:999px; font-size:.8rem; color:#001018; background:linear-gradient(135deg, var(--accent), var(--accent-2))}
+.status.ok{color:var(--ok)}
+.status.pending{color:#ffd480}
+
+.task-actions{display:flex; gap:10px}
+.icon-btn{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,.06); text-decoration:none; color:#fff}
+.icon-btn.danger{border-color:rgba(255,122,122,.45); color:#ffd3d3}
+
+.empty{text-align:center; padding:28px; border-radius:14px; background:rgba(10,12,24,.65); border:1px solid var(--border)}
+
+/* Form */
+.form-card{display:grid; gap:16px}
+.form-actions{display:flex; gap:10px; flex-wrap:wrap}
+form p{margin-bottom:.6rem}
+input[type="text"], input[type="date"], input:not([type]) {
+  background: rgba(255,255,255,.09);
+  border-color: var(--border);
+  color:#fff;
+}
+label{opacity:.9}
+
+@media (max-width: 640px){
+  .task{grid-template-columns:36px 1fr auto}
+}

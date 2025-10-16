@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Задачі · Oscar ToDo{% endblock %}
+{% block content %}
+
+<div class="header-row">
+  <h2 class="title">Задачі</h2>
+  <div class="actions">
+    <a role="button" class="btn btn-accent" href="{% url 'tasks:create' %}">+ Нова задача</a>
+  </div>
+</div>
+
+<ul class="tasks">
+  {% for t in tasks %}
+    <li class="task {% if t.is_done %}is-done{% endif %}">
+      <a class="toggle" href="{% url 'tasks:toggle' t.id %}" aria-label="Перемкнути">
+        <span class="checkbox" aria-hidden="true">{% if t.is_done %}✓{% else %}&nbsp;{% endif %}</span>
+      </a>
+
+      <div class="content">
+        <div class="row">
+          <strong class="task-title">{{ t.title }}</strong>
+          {% if t.due_date %}
+            <span class="badge">до {{ t.due_date }}</span>
+          {% endif %}
+        </div>
+        <div class="row secondary">
+          <span class="status {% if t.is_done %}ok{% else %}pending{% endif %}">
+            {% if t.is_done %}Виконано{% else %}Активна{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <a class="icon-btn" href="{% url 'tasks:update' t.id %}" aria-label="Редагувати">✏️</a>
+        <a class="icon-btn danger" href="{% url 'tasks:delete' t.id %}" aria-label="Видалити">🗑️</a>
+      </div>
+    </li>
+  {% empty %}
+    <article class="empty">
+      <h4>Поки що порожньо</h4>
+      <p class="muted">Додайте першу задачу — натисніть «Нова задача»</p>
+      <a role="button" class="btn btn-accent" href="{% url 'tasks:create' %}">+ Додати</a>
+    </article>
+  {% endfor %}
+</ul>
+
+{% endblock %}
